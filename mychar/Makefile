@@ -1,0 +1,12 @@
+obj-m += mychar.o
+
+KSRCDIR := /home/lai/imx-forge/third_party/linux_mainline
+KOUT := /home/lai/imx-forge/out/linux
+ARCH := arm
+CROSS_COMPILE := /opt/arm-gnu-toolchain/bin/arm-none-linux-gnueabihf-
+
+all:
+	$(MAKE) -C $(KSRCDIR) O=$(KOUT) M=$(CURDIR) ARCH=$(ARCH) CROSS_COMPILE=$(CROSS_COMPILE) modules
+
+clean:
+	$(MAKE) -C $(KSRCDIR) O=$(KOUT) M=$(CURDIR) ARCH=$(ARCH) CROSS_COMPILE=$(CROSS_COMPILE) clean

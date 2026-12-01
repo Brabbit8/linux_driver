@@ -1,0 +1,43 @@
+# 驱动文件夹的 clangd 配置
+CompileFlags:
+  # 指向内核编译数据库：让 clangd 索引内核全部源文件，F12 才能跳到函数实现
+  CompilationDatabase: /home/lai/imx-forge/out/linux
+
+  # 以下 -I 路径用于解析你自己的 dtsled.c（它不在内核编译数据库里）
+  # 与 make 编译时内核 kbuild 自动加的一致（取自 .dtsled.o.cmd）
+  Add:
+    - -I/home/lai/imx-forge/third_party/linux_mainline/arch/arm/include
+    - -I/home/lai/imx-forge/out/linux/arch/arm/include/generated
+    - -I/home/lai/imx-forge/third_party/linux_mainline/include
+    - -I/home/lai/imx-forge/out/linux/include
+    - -I/home/lai/imx-forge/third_party/linux_mainline/arch/arm/include/uapi
+    - -I/home/lai/imx-forge/out/linux/arch/arm/include/generated/uapi
+    - -I/home/lai/imx-forge/third_party/linux_mainline/include/uapi
+    - -I/home/lai/imx-forge/out/linux/include/generated/uapi
+    - -D__KERNEL__
+    - -D__LINUX_ARM_ARCH__=6
+    - -std=gnu11
+
+  # 内核编译数据库里的命令是 gcc 生成的，含 clang 不认识的参数，这里剥掉
+  Remove:
+    - -mno-fp-ret-in-387
+    - -mpreferred-stack-boundary=*
+    - -mindirect-branch=*
+    - -mindirect-branch-register
+    - -fno-allow-store-data-races
+    - -fconserve-stack
+    - -mrecord-mcount
+    - -mfunction-return=*
+    - -mskip-rax-setup
+    - -mharden-sls=*
+    - -mno-fdpic
+    - -fno-ipa-sra
+    - -fzero-init-padding-bits=all
+    - -fstrict-flex-arrays=3
+    - -fno-stack-clash-protection
+
+Diagnostics:
+  Suppress:
+    - drv_unknown_argument
+    - invalid-token-paste
+    - invalid_token_after_toplevel_declarator
