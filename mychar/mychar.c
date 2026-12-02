@@ -41,8 +41,8 @@ static int __init mychar_init(void)//定义初始化函数
         cdev_del(&mychar_cdev);
         unregister_chrdev_region(mychar_dev, 1);
         return PTR_ERR(mychar_class);
-    } class_create(THIS_MODULE, "mychar");//创建类
-    device_create(mychar_class, NULL, mychar_dev, NULL, "mychar")//创建设备节点
+    } 
+    device_create(mychar_class, NULL, mychar_dev, NULL, "mychar");//创建设备节点
     pr_info("mychar :registered majior %d\n minor %d", MAJOR(mychar_dev), MINOR(mychar_dev));
     return 0;   
 }
