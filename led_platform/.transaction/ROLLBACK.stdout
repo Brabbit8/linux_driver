@@ -1,0 +1,9 @@
+make: Entering directory '/home/lai/linux_driver/led_platform/.transaction/rollback-copy'
+make -C /home/lai/imx-forge/third_party/linux_mainline O=/home/lai/imx-forge/out/linux M=/home/lai/linux_driver/led_platform/.transaction/rollback-copy ARCH=arm CROSS_COMPILE=/opt/arm-gnu-toolchain/bin/arm-none-linux-gnueabihf- modules
+make[1]: Entering directory '/home/lai/imx-forge/third_party/linux_mainline'
+make[2]: Entering directory '/home/lai/linux_driver/led_platform/.transaction/rollback-copy'
+  CC [M]  led_device.o
+  CC [M]  led_driver.o
+make[2]: Leaving directory '/home/lai/linux_driver/led_platform/.transaction/rollback-copy'
+make[1]: Leaving directory '/home/lai/imx-forge/third_party/linux_mainline'
+make: Leaving directory '/home/lai/linux_driver/led_platform/.transaction/rollback-copy'
