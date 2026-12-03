@@ -32,3 +32,5 @@ drv放入链表(注册),然后和dev链表里的设备匹配,匹配成功就调�
 device加入也一样.用device_attach_driver函数,对每个driver调用match函数,匹配成功就调用probe函数
 
 除了dmesg 还可以在/sys/bus/platform/drivers/xxx 下面查看信息
+引入总线bus->分为driver和device链表->driver的结构体platform_driver包括.probe和device的结构体platform_device包括硬件信息->两边都会分别编译为.ko文件,都有入口函数,分别去注册platform_driver和platform_device,所谓注册就是把他放到链表里面去->放进去后会两两匹配->匹配成功调用probe函数(probe里面可以做任何事情)->probe函数里可以拿到device里的硬件信息->然后就可以操作硬件了(字符设备可以在里面注册分配fop,里面包括)
+
