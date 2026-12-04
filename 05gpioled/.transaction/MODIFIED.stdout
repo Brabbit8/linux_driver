@@ -1,0 +1,6 @@
+make -C /home/lai/imx-forge/third_party/linux_mainline O=/home/lai/imx-forge/out/linux M=/home/lai/linux_driver/05gpioled ARCH=arm CROSS_COMPILE=/opt/arm-gnu-toolchain/bin/arm-none-linux-gnueabihf- modules
+make[1]: Entering directory '/home/lai/imx-forge/third_party/linux_mainline'
+make[2]: Entering directory '/home/lai/linux_driver/05gpioled'
+  CC [M]  gpioled.o
+make[2]: Leaving directory '/home/lai/linux_driver/05gpioled'
+make[1]: Leaving directory '/home/lai/imx-forge/third_party/linux_mainline'

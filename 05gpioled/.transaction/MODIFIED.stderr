@@ -1,0 +1,9 @@
+gpioled.c:44:10: fatal error: linux/of_gpio.h: No such file or directory
+   44 | #include <linux/of_gpio.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+make[4]: *** [/home/lai/imx-forge/third_party/linux_mainline/scripts/Makefile.build:289: gpioled.o] Error 1
+make[3]: *** [/home/lai/imx-forge/third_party/linux_mainline/Makefile:2198: .] Error 2
+make[2]: *** [/home/lai/imx-forge/third_party/linux_mainline/Makefile:248: __sub-make] Error 2
+make[1]: *** [Makefile:248: __sub-make] Error 2
+make: *** [Makefile:16: modules] Error 2
