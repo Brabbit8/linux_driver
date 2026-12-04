@@ -149,7 +149,9 @@ static int __init beep_init(void)
         goto fail_nd;
         return -EINVAL;
     }
-    beep.beep_gpio = devm_gpiod_get(beep.device, "beep-gpio", GPIOD_OUT_LOW); //获取GPIO编号，并设置为输出低电平
+    struct gpio_desc *beep_gpio_desc;
+    beep_gpio_desc = devm_gpiod_get(beep.device, "beep-gpio", GPIOD_OUT_LOW); //获取GPIO编号，并设置为输出低电平
+    beep.beep_gpio = desc_to_gpio(beep_gpio_desc); //获取GPIO编号
     if (beep.beep_gpio < 0)
     {
         printk("get beep_gpio failed!\r\n");

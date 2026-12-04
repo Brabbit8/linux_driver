@@ -169,7 +169,9 @@ static int __init gpioled_init(void)
         goto fail_node;
     }
     //2.获取设备树中的led-gpio属性，得到LED所使用的GPIO编号
-    gpioled.led_gpio = devm_gpiod_get(gpioled.device, "led-gpio", 0); //获取LED GPIO编号
+    struct gpio_desc *led_gpio_desc;
+    led_gpio_desc = devm_gpiod_get(gpioled.device, "led-gpio", 0); //获取LED GPIO编号
+     gpioled.led_gpio =led_gpio_desc ? desc_to_gpio(led_gpio_desc) : -1; //获取LED GPIO编号 
     if(gpioled.led_gpio < 0) //如果获取LED GPIO编号失败
     {
         printk("can't get led-gpio\r\n");

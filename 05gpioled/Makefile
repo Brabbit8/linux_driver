@@ -5,7 +5,7 @@ else
 KDIR ?= /home/lai/imx-forge/third_party/linux_mainline
 KOUT ?= /home/lai/imx-forge/out/linux
 ARCH ?= arm
-CROSS_COMPILE ?= /opt/arm-gnu-toolchain/bin/arm-none-linux-gnueabihf-
+CROSS_COMPILE := /opt/arm-gnu-toolchain/bin/arm-none-linux-gnueabihf-
 PWD := $(CURDIR)
 
 .PHONY: all modules clean
