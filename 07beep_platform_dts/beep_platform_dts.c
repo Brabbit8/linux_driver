@@ -85,7 +85,7 @@ static struct file_operations beep_fops = {
 /* platform 驱动 probe 函数 */
 static int beep_probe(struct platform_device *pdev)
 {
-    beep.beep_gpio_desc = gpiod_get(&pdev->dev, "beep-gpio", GPIOD_OUT_LOW);
+    beep.beep_gpio_desc = gpiod_get(&pdev->dev, "beep", GPIOD_OUT_HIGH);
     if (IS_ERR(beep.beep_gpio_desc)) 
     {
         dev_err(&pdev->dev, "Failed to get beep GPIO\n");
@@ -133,7 +133,7 @@ static void beep_remove(struct platform_device *pdev)
 }
 /* 匹配列表 */
 static const struct of_device_id beep_of_match[] = {
-    { .compatible = "lai,beep" },
+    { .compatible = "imxaes,beep" },
     { /* sentinel */ }
 };
 static struct platform_driver beep_driver = {
