@@ -61,12 +61,11 @@ static ssize_t beep_write(struct file *filp, const char __user *buf, size_t cnt,
         return -EFAULT;
     }
     if (databuf[0] == BEEP_ON) {
-        gpiod_set_value(dev->beep_gpio_desc, 1); /* 设置 GPIO 输出高电平，开蜂鸣器 */
+        gpiod_set_value(dev->beep_gpio_desc, 0); /* 设置 GPIO 输出低电平，开蜂鸣器 */
         
          atomic_set(&dev->beep_state, 1); /* 设置蜂鸣器状态 */
     } else if (databuf[0] == BEEP_OFF) {
-        gpiod_set_value(dev->beep_gpio_desc, 0); /* 设置 GPIO 输出低电
-            平，关蜂鸣器 */
+        gpiod_set_value(dev->beep_gpio_desc, 1); /* 设置 GPIO 输出高电平，关蜂鸣器 */
         atomic_set(&dev->beep_state, 0); /* 设置蜂鸣器状态 */
     } else {
         return -EINVAL;
@@ -85,6 +84,7 @@ static struct file_operations beep_fops = {
 /* platform 驱动 probe 函数 */
 static int beep_probe(struct platform_device *pdev)
 {
+    //用gpio子系统的api获取GPIO编号
     beep.beep_gpio_desc = gpiod_get(&pdev->dev, "beep", GPIOD_OUT_HIGH);
     if (IS_ERR(beep.beep_gpio_desc)) 
     {
@@ -136,6 +136,8 @@ static const struct of_device_id beep_of_match[] = {
     { .compatible = "imxaes,beep" },
     { /* sentinel */ }
 };
+MODULE_DEVICE_TABLE(of, beep_of_match);
+// platform 驱动结构体
 static struct platform_driver beep_driver = {
     .probe = beep_probe,
     .remove = beep_remove,
@@ -145,8 +147,6 @@ static struct platform_driver beep_driver = {
         .of_match_table = of_match_ptr(beep_of_match),
     },
 };
-
-MODULE_DEVICE_TABLE(of, beep_of_match);
 /* 驱动入口函数 */
 static int __init beep_init(void)
 {
