@@ -147,6 +147,7 @@ static ssize_t key_read(struct file *file, char __user *buf, size_t count, loff_
 static int gpio_key_probe(struct platform_device *pdev)
 {
     int ret;
+    //从设备书获取gpio
     key_dev.gpio = gpiod_get(&pdev->dev, NULL, GPIOD_IN);
     if (IS_ERR(key_dev.gpio))
         return PTR_ERR(key_dev.gpio);
