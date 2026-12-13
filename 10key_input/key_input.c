@@ -137,15 +137,6 @@ static int input_key_probe(struct platform_device *pdev)
         pr_err("input_key_probe: key_hw_request_irq failed\n");
         goto err_free_input_dev;
     }
-    //注册中断
-    ret=devm_request_irq(&pdev->dev, dev->gpio, input_key_irq_handler,
-                             IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING,
-                             "imxaes-input-key", dev);
-    if(ret)
-    {
-        dev_err(&pdev->dev,"Failed to request IRQ: %d\n",ret);
-        return ret;
-    }
     //注册抖动延迟工作队列
     INIT_DELAYED_WORK(&dev->debounce_work, debounce_work_handler);
     //初始化自旋锁
