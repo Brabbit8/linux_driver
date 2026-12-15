@@ -12,16 +12,16 @@
 
 #include <linux/types.h>
 
-struct spi_device;
+struct spi_device;//spi从设备管理器,包含spi控制器,片选,模式等
 
 /**
  * @brief ICM-20608 hardware context
  */
 struct icm20608_hw_ctx {
-    struct spi_device* spi;  /* spi_device we talk through */
-    signed int gyro_x_adc, gyro_y_adc, gyro_z_adc;    /* gyroscope raw ADC */
-    signed int accel_x_adc, accel_y_adc, accel_z_adc; /* accelerometer raw ADC */
-    signed int temp_adc;                               /* temperature raw ADC */
+    struct spi_device* spi;  /* 包括spi_cotoller(主机驱动) */
+    signed int gyro_x_adc, gyro_y_adc, gyro_z_adc;    /* 陀螺仪原始ADC值raw ADC */
+    signed int accel_x_adc, accel_y_adc, accel_z_adc; /* 加速度accelerometer raw ADC */
+    signed int temp_adc;                               /* 温度temperature raw ADC */
 };
 
 /**
